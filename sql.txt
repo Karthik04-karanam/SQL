@@ -1,0 +1,856 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| student            |
+| sys                |
++--------------------+
+5 rows in set (0.02 sec)
+
+mysql> drop database student;
+Query OK, 5 rows affected (0.09 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.00 sec)
+
+mysql> create database students;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> use students;
+Database changed
+mysql> create table student
+    -> (
+    -> s_id int,
+    -> s_name varchar(20),
+    -> gender varchar(20),
+    -> age int,
+    -> city varchar(20),
+    -> course varchar(20),
+    -> fees decimal(10,2),
+    -> joining_date date);
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> desc student;
++--------------+---------------+------+-----+---------+-------+
+| Field        | Type          | Null | Key | Default | Extra |
++--------------+---------------+------+-----+---------+-------+
+| s_id         | int           | YES  |     | NULL    |       |
+| s_name       | varchar(20)   | YES  |     | NULL    |       |
+| gender       | varchar(20)   | YES  |     | NULL    |       |
+| age          | int           | YES  |     | NULL    |       |
+| city         | varchar(20)   | YES  |     | NULL    |       |
+| course       | varchar(20)   | YES  |     | NULL    |       |
+| fees         | decimal(10,2) | YES  |     | NULL    |       |
+| joining_date | date          | YES  |     | NULL    |       |
++--------------+---------------+------+-----+---------+-------+
+8 rows in set (0.03 sec)
+
+mysql> insert into student values(1,"karthik","male",18,"cse",12000,13-07-26);
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+mysql> insert into student values(1,"karthik","male",18,"rjy","cse",12000,12-07-26);
+ERROR 1292 (22007): Incorrect date value: '-21' for column 'joining_date' at row 1
+mysql> insert into student values(1,"karthik","male",18,"rjy","cse",12000,'12-07-26');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into student values(2,"revanth","male",17,"rjy","ccn",15000,'18-08-26'),
+    -> (3,"suresh","male",17,"kkd","cse",13000,'28-08-26'),
+    -> (4,"Anitha","female",18,"vjy","cse",25000,'09-06-26'),
+    -> (5,"Devi","female",18,"hyd","eee",33000,'29-07-26');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from student;
++------+---------+--------+------+------+--------+----------+--------------+
+| s_id | s_name  | gender | age  | city | course | fees     | joining_date |
++------+---------+--------+------+------+--------+----------+--------------+
+|    1 | karthik | male   |   18 | rjy  | cse    | 12000.00 | 2012-07-26   |
+|    2 | revanth | male   |   17 | rjy  | ccn    | 15000.00 | 2018-08-26   |
+|    3 | suresh  | male   |   17 | kkd  | cse    | 13000.00 | 2028-08-26   |
+|    4 | Anitha  | female |   18 | vjy  | cse    | 25000.00 | 2009-06-26   |
+|    5 | Devi    | female |   18 | hyd  | eee    | 33000.00 | 2029-07-26   |
++------+---------+--------+------+------+--------+----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> create table emp(
+    -> e_id int,
+    -> e_name varchar(20),
+    -> department varchar(20),
+    -> salary decimal(10,2),
+    -> city varchar(20),
+    -> joining_date date);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc emp;
++--------------+---------------+------+-----+---------+-------+
+| Field        | Type          | Null | Key | Default | Extra |
++--------------+---------------+------+-----+---------+-------+
+| e_id         | int           | YES  |     | NULL    |       |
+| e_name       | varchar(20)   | YES  |     | NULL    |       |
+| department   | varchar(20)   | YES  |     | NULL    |       |
+| salary       | decimal(10,2) | YES  |     | NULL    |       |
+| city         | varchar(20)   | YES  |     | NULL    |       |
+| joining_date | date          | YES  |     | NULL    |       |
++--------------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> insert into emp values(101,"karthik","it",20000,"rjy",'23-07-26');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into emp values(102,"sai","cyber",34000,"rjy",'16-08-26'),
+    -> (103,"revanth","cse",23000,"kkd",'21-09-26'),
+    -> (104,"suresh","cse",45000,"hyd",'19-07-26');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from emp;
++------+---------+------------+----------+------+--------------+
+| e_id | e_name  | department | salary   | city | joining_date |
++------+---------+------------+----------+------+--------------+
+|  101 | karthik | it         | 20000.00 | rjy  | 2023-07-26   |
+|  102 | sai     | cyber      | 34000.00 | rjy  | 2016-08-26   |
+|  103 | revanth | cse        | 23000.00 | kkd  | 2021-09-26   |
+|  104 | suresh  | cse        | 45000.00 | hyd  | 2019-07-26   |
++------+---------+------------+----------+------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> create table orders(
+    -> o_id int,
+    -> customer_name varchar(20),
+    -> product varcha(20),
+    -> quantity int,
+    -> price decimal(10,2),
+    -> order_date date);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'varcha(20),
+quantity int,
+price decimal(10,2),
+order_date date)' at line 4
+mysql> create table orders(
+    -> o_id int,
+    -> customer_name varchar(20),
+    -> product varchar(20),
+    -> quantity int,
+    -> price decimal(10,2),
+    -> order_date date);
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> desc orders;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| o_id          | int           | YES  |     | NULL    |       |
+| customer_name | varchar(20)   | YES  |     | NULL    |       |
+| product       | varchar(20)   | YES  |     | NULL    |       |
+| quantity      | int           | YES  |     | NULL    |       |
+| price         | decimal(10,2) | YES  |     | NULL    |       |
+| order_date    | date          | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> insert into orders values(100,"karthik","laptop",1,55000,'23-07-26');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> (101,"sai","mobile",2,15000,'27-08-26'),
+    -> (102,"suresh","speaker",5,30000,'13-06-26');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '101,"sai","mobile",2,15000,'27-08-26'),
+(102,"suresh","speaker",5,30000,'13-06-2' at line 1
+mysql> insert into orders values(101,"sai","mobile",2,34000,'13-08-26'),
+    -> (102,"suresh","speaker",5,23000,'17-08-26');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from orders;
++------+---------------+---------+----------+----------+------------+
+| o_id | customer_name | product | quantity | price    | order_date |
++------+---------------+---------+----------+----------+------------+
+|  100 | karthik       | laptop  |        1 | 55000.00 | 2023-07-26 |
+|  101 | sai           | mobile  |        2 | 34000.00 | 2013-08-26 |
+|  102 | suresh        | speaker |        5 | 23000.00 | 2017-08-26 |
++------+---------------+---------+----------+----------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select*from student;
++------+---------+--------+------+------+--------+----------+--------------+
+| s_id | s_name  | gender | age  | city | course | fees     | joining_date |
++------+---------+--------+------+------+--------+----------+--------------+
+|    1 | karthik | male   |   18 | rjy  | cse    | 12000.00 | 2012-07-26   |
+|    2 | revanth | male   |   17 | rjy  | ccn    | 15000.00 | 2018-08-26   |
+|    3 | suresh  | male   |   17 | kkd  | cse    | 13000.00 | 2028-08-26   |
+|    4 | Anitha  | female |   18 | vjy  | cse    | 25000.00 | 2009-06-26   |
+|    5 | Devi    | female |   18 | hyd  | eee    | 33000.00 | 2029-07-26   |
++------+---------+--------+------+------+--------+----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select s_name,city from student;
++---------+------+
+| s_name  | city |
++---------+------+
+| karthik | rjy  |
+| revanth | rjy  |
+| suresh  | kkd  |
+| Anitha  | vjy  |
+| Devi    | hyd  |
++---------+------+
+5 rows in set (0.00 sec)
+
+mysql> select city from student where city="hyd";
++------+
+| city |
++------+
+| hyd  |
++------+
+1 row in set (0.00 sec)
+
+mysql> select s_name from student where city="hyd";
++--------+
+| s_name |
++--------+
+| Devi   |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select s_name from student where fees>25000;
++--------+
+| s_name |
++--------+
+| Devi   |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select s_name from student where age between 17 and 25;
++---------+
+| s_name  |
++---------+
+| karthik |
+| revanth |
+| suresh  |
+| Anitha  |
+| Devi    |
++---------+
+5 rows in set (0.00 sec)
+
+mysql> select s_name from student where like a%;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'like a%' at line 1
+mysql> select s_name from student where like _a%;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'like _a%' at line 1
+mysql> select s_name from student where like in _a%;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'like in _a%' at line 1
+mysql> select s_name from student  like a%;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'like a%' at line 1
+mysql> select s_name from student  wildcards a%;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'a%' at line 1
+mysql> select s_name from student like A%;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'like A%' at line 1
+mysql> select s_name from student where like A%;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'like A%' at line 1
+mysql> select s_name from student where like 'A%';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'like 'A%'' at line 1
+mysql> select course from student where course="java" or course="python";
+Empty set (0.00 sec)
+
+mysql> select fees from student order by desc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'desc' at line 1
+mysql> select fees from student where fees>10000 order by desc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'desc' at line 1
+mysql> select fees from student where fees>10000 order by aesc;
+ERROR 1054 (42S22): Unknown column 'aesc' in 'order clause'
+mysql> select fees from student where fees>10000 order by DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'DESC' at line 1
+mysql> select * from student where fees>10000 order by desc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'desc' at line 1
+mysql> select * from student where fees>10000 ;
++------+---------+--------+------+------+--------+----------+--------------+
+| s_id | s_name  | gender | age  | city | course | fees     | joining_date |
++------+---------+--------+------+------+--------+----------+--------------+
+|    1 | karthik | male   |   18 | rjy  | cse    | 12000.00 | 2012-07-26   |
+|    2 | revanth | male   |   17 | rjy  | ccn    | 15000.00 | 2018-08-26   |
+|    3 | suresh  | male   |   17 | kkd  | cse    | 13000.00 | 2028-08-26   |
+|    4 | Anitha  | female |   18 | vjy  | cse    | 25000.00 | 2009-06-26   |
+|    5 | Devi    | female |   18 | hyd  | eee    | 33000.00 | 2029-07-26   |
++------+---------+--------+------+------+--------+----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from student where fees>10000 order by fees;
++------+---------+--------+------+------+--------+----------+--------------+
+| s_id | s_name  | gender | age  | city | course | fees     | joining_date |
++------+---------+--------+------+------+--------+----------+--------------+
+|    1 | karthik | male   |   18 | rjy  | cse    | 12000.00 | 2012-07-26   |
+|    3 | suresh  | male   |   17 | kkd  | cse    | 13000.00 | 2028-08-26   |
+|    2 | revanth | male   |   17 | rjy  | ccn    | 15000.00 | 2018-08-26   |
+|    4 | Anitha  | female |   18 | vjy  | cse    | 25000.00 | 2009-06-26   |
+|    5 | Devi    | female |   18 | hyd  | eee    | 33000.00 | 2029-07-26   |
++------+---------+--------+------+------+--------+----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from student where fees>10000 order by DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'DESC' at line 1
+mysql> select * from student where fees>10000 order by AESC;
+ERROR 1054 (42S22): Unknown column 'AESC' in 'order clause'
+mysql> select * from student where fees>10000 order by ASC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ASC' at line 1
+mysql> select * from student where fees>10000 order by desc;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'desc' at line 1
+mysql> select * from student limit 4;
++------+---------+--------+------+------+--------+----------+--------------+
+| s_id | s_name  | gender | age  | city | course | fees     | joining_date |
++------+---------+--------+------+------+--------+----------+--------------+
+|    1 | karthik | male   |   18 | rjy  | cse    | 12000.00 | 2012-07-26   |
+|    2 | revanth | male   |   17 | rjy  | ccn    | 15000.00 | 2018-08-26   |
+|    3 | suresh  | male   |   17 | kkd  | cse    | 13000.00 | 2028-08-26   |
+|    4 | Anitha  | female |   18 | vjy  | cse    | 25000.00 | 2009-06-26   |
++------+---------+--------+------+------+--------+----------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> select count(s_name) from student;
++---------------+
+| count(s_name) |
++---------------+
+|             5 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> select max(fees) from student;
++-----------+
+| max(fees) |
++-----------+
+|  33000.00 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> select min(salary) from emp;
++-------------+
+| min(salary) |
++-------------+
+|    20000.00 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select avg(department) from emp;
++-----------------+
+| avg(department) |
++-----------------+
+|               0 |
++-----------------+
+1 row in set, 3 warnings (0.00 sec)
+
+mysql> select sum(fees) from emp;
+ERROR 1054 (42S22): Unknown column 'fees' in 'field list'
+mysql> select sum(fees) from student;
++-----------+
+| sum(fees) |
++-----------+
+|  98000.00 |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> select distinct s_name from student where city;
+Empty set, 5 warnings (0.00 sec)
+
+mysql> select distinct s_name from student ;
++---------+
+| s_name  |
++---------+
+| karthik |
+| revanth |
+| suresh  |
+| Anitha  |
+| Devi    |
++---------+
+5 rows in set (0.00 sec)
+
+mysql> select distinct city from student ;
++------+
+| city |
++------+
+| rjy  |
+| kkd  |
+| vjy  |
+| hyd  |
++------+
+4 rows in set (0.00 sec)
+
+mysql> select joining_date from student where joinijng_date='2024-01-01';
+ERROR 1054 (42S22): Unknown column 'joinijng_date' in 'where clause'
+mysql> select joining_date from student where joinijng_date>2024-01-01;
+ERROR 1054 (42S22): Unknown column 'joinijng_date' in 'where clause'
+mysql> select joining_date from student where joining_date>2024-01-01;
++--------------+
+| joining_date |
++--------------+
+| 2012-07-26   |
+| 2018-08-26   |
+| 2028-08-26   |
+| 2009-06-26   |
+| 2029-07-26   |
++--------------+
+5 rows in set, 1 warning (0.00 sec)
+
+mysql> select distinct course from student;
++--------+
+| course |
++--------+
+| cse    |
+| ccn    |
+| eee    |
++--------+
+3 rows in set (0.00 sec)
+
+mysql> select salary from emp where salary>20000;
++----------+
+| salary   |
++----------+
+| 34000.00 |
+| 23000.00 |
+| 45000.00 |
++----------+
+3 rows in set (0.00 sec)
+
+mysql> select max(salary) from emp where salary<(select max(salary) from emp);
++-------------+
+| max(salary) |
++-------------+
+|    34000.00 |
++-------------+
+1 row in set (0.01 sec)
+
+mysql> select salary from emp where salary between 30000 and 60000;
++----------+
+| salary   |
++----------+
+| 34000.00 |
+| 45000.00 |
++----------+
+2 rows in set (0.00 sec)
+
+mysql> select quantity from orders where quantity>5;
+Empty set (0.00 sec)
+
+mysql> select quantity,price from orders where amount=quantity*price;
+ERROR 1054 (42S22): Unknown column 'amount' in 'where clause'
+mysql> alter table amount
+    -> add column amount
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 2
+mysql> alter table orders
+    -> add column amount varchar(20);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select quantity,price from orders where amount=quantity*price;
+Empty set (0.00 sec)
+
+mysql> select sum(amount) from orders;
++-------------+
+| sum(amount) |
++-------------+
+|        NULL |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select amount from orders where amount=quantity*price;
+Empty set (0.00 sec)
+
+mysql> select avg(salary) from emp;
++--------------+
+| avg(salary)  |
++--------------+
+| 30500.000000 |
++--------------+
+1 row in set (0.01 sec)
+
+mysql> select e_name from emp where salary>avg(salary);
+ERROR 1111 (HY000): Invalid use of group function
+mysql> select salary>avg(salary) from emp;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'students.emp.salary'; this is incompatible with sql_mode=only_full_group_by
+mysql> select e_name from emp where salary>avg(salary);
+ERROR 1111 (HY000): Invalid use of group function
+mysql> select avg(salary) as Avg_salary from emp;
++--------------+
+| Avg_salary   |
++--------------+
+| 30500.000000 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select e_name from emp where salary>Avg_salary;
+ERROR 1054 (42S22): Unknown column 'Avg_salary' in 'where clause'
+mysql> select avg(salary) from emp where salary<(select avg(salary) from emp);
++--------------+
+| avg(salary)  |
++--------------+
+| 21500.000000 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> select avg(salary) from emp where salary>(select avg(salary) from emp);
++--------------+
+| avg(salary)  |
++--------------+
+| 39500.000000 |
++--------------+
+1 row in set (0.01 sec)
+
+mysql> select * from emp where salary>(select avg(salary) from emp);
++------+--------+------------+----------+------+--------------+
+| e_id | e_name | department | salary   | city | joining_date |
++------+--------+------------+----------+------+--------------+
+|  102 | sai    | cyber      | 34000.00 | rjy  | 2016-08-26   |
+|  104 | suresh | cse        | 45000.00 | hyd  | 2019-07-26   |
++------+--------+------------+----------+------+--------------+
+2 rows in set (0.01 sec)
+
+mysql> alter table orders
+    -> add column sales varchar(20);
+Query OK, 0 rows affected (0.10 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> insert into orders(sales) values(1200),(230);
+Query OK, 2 rows affected (0.03 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> select * from orders;
++------+---------------+---------+----------+----------+------------+--------+-------+
+| o_id | customer_name | product | quantity | price    | order_date | amount | sales |
++------+---------------+---------+----------+----------+------------+--------+-------+
+|  100 | karthik       | laptop  |        1 | 55000.00 | 2023-07-26 | NULL   | NULL  |
+|  101 | sai           | mobile  |        2 | 34000.00 | 2013-08-26 | NULL   | NULL  |
+|  102 | suresh        | speaker |        5 | 23000.00 | 2017-08-26 | NULL   | NULL  |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 1200  |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 230   |
++------+---------------+---------+----------+----------+------------+--------+-------+
+5 rows in set (0.00 sec)
+
+mysql> delete sales from orders where sales>200;
+ERROR 1109 (42S02): Unknown table 'sales' in MULTI DELETE
+mysql> delete sales from orders;
+ERROR 1109 (42S02): Unknown table 'sales' in MULTI DELETE
+mysql> delete sales from orders;
+ERROR 1109 (42S02): Unknown table 'sales' in MULTI DELETE
+mysql> delete * from orders where sales>120;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '* from orders where sales>120' at line 1
+mysql> drop sales from orders;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sales from orders' at line 1
+mysql> select sales from orders where sales>50000;
+Empty set (0.00 sec)
+
+mysql> select e_name from emp;
++---------+
+| e_name  |
++---------+
+| karthik |
+| sai     |
+| revanth |
+| suresh  |
++---------+
+4 rows in set (0.00 sec)
+
+mysql> select e_name from emp where e_name as an;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'as an' at line 1
+mysql> select e_name from emp limit 4 offset an;
+ERROR 1327 (42000): Undeclared variable: an
+mysql> select e_name from emp limit 4 offset 3;
++--------+
+| e_name |
++--------+
+| suresh |
++--------+
+1 row in set (0.00 sec)
+
+mysql> update student set course="python" where name="karthik";
+ERROR 1054 (42S22): Unknown column 'name' in 'where clause'
+mysql> update student set course="python" where course="eee";
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select s_name from student where city="hyd" and course="python";
++--------+
+| s_name |
++--------+
+| Devi   |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select e_name from emp order by department,salary;
++---------+
+| e_name  |
++---------+
+| revanth |
+| suresh  |
+| sai     |
+| karthik |
++---------+
+4 rows in set (0.00 sec)
+
+mysql> select max(city) from student;
++-----------+
+| max(city) |
++-----------+
+| vjy       |
++-----------+
+1 row in set (0.00 sec)
+
+mysql> select max(s_name) from student where city;
++-------------+
+| max(s_name) |
++-------------+
+| NULL        |
++-------------+
+1 row in set, 5 warnings (0.00 sec)
+
+mysql> select max(city) from student where s_name;
++-----------+
+| max(city) |
++-----------+
+| NULL      |
++-----------+
+1 row in set, 5 warnings (0.00 sec)
+
+mysql> select *from student where s_name like 'A%';
++------+--------+--------+------+------+--------+----------+--------------+
+| s_id | s_name | gender | age  | city | course | fees     | joining_date |
++------+--------+--------+------+------+--------+----------+--------------+
+|    4 | Anitha | female |   18 | vjy  | cse    | 25000.00 | 2009-06-26   |
++------+--------+--------+------+------+--------+----------+--------------+
+1 row in set (0.00 sec)
+
+mysql> select *from student where s_name like '%k';
++------+---------+--------+------+------+--------+----------+--------------+
+| s_id | s_name  | gender | age  | city | course | fees     | joining_date |
++------+---------+--------+------+------+--------+----------+--------------+
+|    1 | karthik | male   |   18 | rjy  | cse    | 12000.00 | 2012-07-26   |
++------+---------+--------+------+------+--------+----------+--------------+
+1 row in set (0.00 sec)
+
+mysql> select *from student where city ;
+Empty set, 5 warnings (0.00 sec)
+
+mysql> select city from student;
++------+
+| city |
++------+
+| rjy  |
+| rjy  |
+| kkd  |
+| vjy  |
+| hyd  |
++------+
+5 rows in set (0.00 sec)
+
+mysql> select city,count(*)
+    -> from student;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'students.student.city'; this is incompatible with sql_mode=only_full_group_by
+mysql> select city,count(*)
+    -> from student
+    -> group by city;
++------+----------+
+| city | count(*) |
++------+----------+
+| rjy  |        2 |
+| kkd  |        1 |
+| vjy  |        1 |
+| hyd  |        1 |
++------+----------+
+4 rows in set (0.00 sec)
+
+mysql> select city,count(*)
+    -> from student
+    -> group by city>(select city,count(*) from student);
+ERROR 1241 (21000): Operand should contain 1 column(s)
+mysql> select city,count(*)
+    -> from student
+    -> group by city;
++------+----------+
+| city | count(*) |
++------+----------+
+| rjy  |        2 |
+| kkd  |        1 |
+| vjy  |        1 |
+| hyd  |        1 |
++------+----------+
+4 rows in set (0.00 sec)
+
+mysql> select * from student where fees order by fees desc;
++------+---------+--------+------+------+--------+----------+--------------+
+| s_id | s_name  | gender | age  | city | course | fees     | joining_date |
++------+---------+--------+------+------+--------+----------+--------------+
+|    5 | Devi    | female |   18 | hyd  | python | 33000.00 | 2029-07-26   |
+|    4 | Anitha  | female |   18 | vjy  | cse    | 25000.00 | 2009-06-26   |
+|    2 | revanth | male   |   17 | rjy  | ccn    | 15000.00 | 2018-08-26   |
+|    3 | suresh  | male   |   17 | kkd  | cse    | 13000.00 | 2028-08-26   |
+|    1 | karthik | male   |   18 | rjy  | cse    | 12000.00 | 2012-07-26   |
++------+---------+--------+------+------+--------+----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> select product,quantity from orders;
++---------+----------+
+| product | quantity |
++---------+----------+
+| laptop  |        1 |
+| mobile  |        2 |
+| speaker |        5 |
+| NULL    |     NULL |
+| NULL    |     NULL |
++---------+----------+
+5 rows in set (0.00 sec)
+
+mysql> select sales,count(*)
+    -> from orders
+    -> group by sales;
++-------+----------+
+| sales | count(*) |
++-------+----------+
+| NULL  |        3 |
+| 1200  |        1 |
+| 230   |        1 |
++-------+----------+
+3 rows in set (0.00 sec)
+
+mysql> select sales,count(*)
+    -> from orders
+    -> group by product;
+ERROR 1055 (42000): Expression #1 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'students.orders.sales' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select sales,count(*)
+    -> from orders
+    -> group by sales;
++-------+----------+
+| sales | count(*) |
++-------+----------+
+| NULL  |        3 |
+| 1200  |        1 |
+| 230   |        1 |
++-------+----------+
+3 rows in set (0.00 sec)
+
+mysql> delete sales from orders;
+ERROR 1109 (42S02): Unknown table 'sales' in MULTI DELETE
+mysql> delete sales from orders where sales>12;
+ERROR 1109 (42S02): Unknown table 'sales' in MULTI DELETE
+mysql> alter table orders
+    -> rename sales to sale;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to sale' at line 2
+mysql> alter table orders
+    -> rename column sales to sale;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from orders;
++------+---------------+---------+----------+----------+------------+--------+------+
+| o_id | customer_name | product | quantity | price    | order_date | amount | sale |
++------+---------------+---------+----------+----------+------------+--------+------+
+|  100 | karthik       | laptop  |        1 | 55000.00 | 2023-07-26 | NULL   | NULL |
+|  101 | sai           | mobile  |        2 | 34000.00 | 2013-08-26 | NULL   | NULL |
+|  102 | suresh        | speaker |        5 | 23000.00 | 2017-08-26 | NULL   | NULL |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 1200 |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 230  |
++------+---------------+---------+----------+----------+------------+--------+------+
+5 rows in set (0.00 sec)
+
+mysql> delete sale from orders;
+ERROR 1109 (42S02): Unknown table 'sale' in MULTI DELETE
+mysql> drop sale;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sale' at line 1
+mysql> drop sale from orders;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sale from orders' at line 1
+mysql> select * from emp where e_name like '%an*';
+Empty set (0.00 sec)
+
+mysql> select * from orders;
++------+---------------+---------+----------+----------+------------+--------+------+
+| o_id | customer_name | product | quantity | price    | order_date | amount | sale |
++------+---------------+---------+----------+----------+------------+--------+------+
+|  100 | karthik       | laptop  |        1 | 55000.00 | 2023-07-26 | NULL   | NULL |
+|  101 | sai           | mobile  |        2 | 34000.00 | 2013-08-26 | NULL   | NULL |
+|  102 | suresh        | speaker |        5 | 23000.00 | 2017-08-26 | NULL   | NULL |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 1200 |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 230  |
++------+---------------+---------+----------+----------+------------+--------+------+
+5 rows in set (0.00 sec)
+
+mysql> update orders set amount="12000" where o_id=100;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from orders;
++------+---------------+---------+----------+----------+------------+--------+------+
+| o_id | customer_name | product | quantity | price    | order_date | amount | sale |
++------+---------------+---------+----------+----------+------------+--------+------+
+|  100 | karthik       | laptop  |        1 | 55000.00 | 2023-07-26 | 12000  | NULL |
+|  101 | sai           | mobile  |        2 | 34000.00 | 2013-08-26 | NULL   | NULL |
+|  102 | suresh        | speaker |        5 | 23000.00 | 2017-08-26 | NULL   | NULL |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 1200 |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 230  |
++------+---------------+---------+----------+----------+------------+--------+------+
+5 rows in set (0.00 sec)
+
+mysql> update orders set amount="23000" where o_id=101,amount="21000" where o_id=102;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',amount="21000" where o_id=102' at line 1
+mysql> update orders set amount="23000" where o_id=101;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update orders set amount="21000" where o_id=102;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from orders;
++------+---------------+---------+----------+----------+------------+--------+------+
+| o_id | customer_name | product | quantity | price    | order_date | amount | sale |
++------+---------------+---------+----------+----------+------------+--------+------+
+|  100 | karthik       | laptop  |        1 | 55000.00 | 2023-07-26 | 12000  | NULL |
+|  101 | sai           | mobile  |        2 | 34000.00 | 2013-08-26 | 23000  | NULL |
+|  102 | suresh        | speaker |        5 | 23000.00 | 2017-08-26 | 21000  | NULL |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 1200 |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 230  |
++------+---------------+---------+----------+----------+------------+--------+------+
+5 rows in set (0.00 sec)
+
+mysql> update orders set sales="2000" where o_id=100;
+ERROR 1054 (42S22): Unknown column 'sales' in 'field list'
+mysql> update orders set sale="2000" where o_id=100;
+Query OK, 1 row affected (0.03 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update orders set sale="300" where o_id=101;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update orders set sale="450" where o_id=102;
+Query OK, 1 row affected (0.03 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from orders;
++------+---------------+---------+----------+----------+------------+--------+------+
+| o_id | customer_name | product | quantity | price    | order_date | amount | sale |
++------+---------------+---------+----------+----------+------------+--------+------+
+|  100 | karthik       | laptop  |        1 | 55000.00 | 2023-07-26 | 12000  | 2000 |
+|  101 | sai           | mobile  |        2 | 34000.00 | 2013-08-26 | 23000  | 300  |
+|  102 | suresh        | speaker |        5 | 23000.00 | 2017-08-26 | 21000  | 450  |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 1200 |
+| NULL | NULL          | NULL    |     NULL |     NULL | NULL       | NULL   | 230  |
++------+---------------+---------+----------+----------+------------+--------+------+
+5 rows in set (0.00 sec)
+
+mysql> insert into orders(o_id,customer_name,product,quantity,price,order_date,amount) values(103,"lokesh",watch",45,2300,23-09-26,35000);

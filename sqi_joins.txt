@@ -1,0 +1,915 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databes;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'databes' at line 1
+mysql> show daatabases;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'daatabases' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| students           |
+| sys                |
++--------------------+
+5 rows in set (0.09 sec)
+
+mysql> create database mysql_joins_exam;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> use mysql_joins_exam;
+Database changed
+mysql> crete table department(
+    -> id int primary key,
+    -> name v archar(2),
+    -> location varchar(
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'crete table department(
+id int primary key,
+name v archar(2),
+location varchar(' at line 1
+mysql> create table department(
+    -> id int primary key,
+    -> name varchar(20),
+    -> location varchar(20));
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> desc department;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| id       | int         | NO   | PRI | NULL    |       |
+| name     | varchar(20) | YES  |     | NULL    |       |
+| location | varchar(20) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+3 rows in set (0.02 sec)
+
+mysql> insert into department values(1,'HR',"Hyderabad);
+    "> ^C
+mysql> insert into department values(1,'HR',"Hyderabad");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into department values(2,"IT","Bangalore"),
+    -> (3,"Finanace","Chennai"),
+    -> (4,"Marketing","Mumbai"),
+    -> (5,"Sales","Delhi");
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> select * from department;
++----+-----------+-----------+
+| id | name      | location  |
++----+-----------+-----------+
+|  1 | HR        | Hyderabad |
+|  2 | IT        | Bangalore |
+|  3 | Finanace  | Chennai   |
+|  4 | Marketing | Mumbai    |
+|  5 | Sales     | Delhi     |
++----+-----------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> create table employee(
+    -> e_id int primary key,
+    -> e_name varchar(20),gender varchar(20),
+    -> salary decimal(10,2),
+    -> hire_date date,
+    -> dept_id int);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc employee;
++-----------+---------------+------+-----+---------+-------+
+| Field     | Type          | Null | Key | Default | Extra |
++-----------+---------------+------+-----+---------+-------+
+| e_id      | int           | NO   | PRI | NULL    |       |
+| e_name    | varchar(20)   | YES  |     | NULL    |       |
+| gender    | varchar(20)   | YES  |     | NULL    |       |
+| salary    | decimal(10,2) | YES  |     | NULL    |       |
+| hire_date | date          | YES  |     | NULL    |       |
+| dept_id   | int           | YES  |     | NULL    |       |
++-----------+---------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> inssrt into employee values(101,"karthik","male",23000,2026-08-23,1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'inssrt into employee values(101,"karthik","male",23000,2026-08-23,1)' at line 1
+mysql> inssrt into employee values(101,"karthik","male",23000,'2026-08-23',1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'inssrt into employee values(101,"karthik","male",23000,'2026-08-23',1)' at line 1
+mysql> inssrt into employee values(101,'karthik','male',23000,'2026-08-23',1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'inssrt into employee values(101,'karthik','male',23000,'2026-08-23',1)' at line 1
+mysql> insert into employee values(101,'karthik','male',23000,'2026-08-23',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee values(102,'sai','male',34000,'2026-07-03',2);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee values(103,'revanth','male',32000,'2026-09-29',3);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee values(104,'Anitha','female',45000,'2025-09-29',4);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee values(105,'Devi','female',27000,'2026-06-25',5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employee;
++------+---------+--------+----------+------------+---------+
+| e_id | e_name  | gender | salary   | hire_date  | dept_id |
++------+---------+--------+----------+------------+---------+
+|  101 | karthik | male   | 23000.00 | 2026-08-23 |       1 |
+|  102 | sai     | male   | 34000.00 | 2026-07-03 |       2 |
+|  103 | revanth | male   | 32000.00 | 2026-09-29 |       3 |
+|  104 | Anitha  | female | 45000.00 | 2025-09-29 |       4 |
+|  105 | Devi    | female | 27000.00 | 2026-06-25 |       5 |
++------+---------+--------+----------+------------+---------+
+5 rows in set (0.00 sec)
+
+mysql> create table project(
+    -> p_id int primary key,
+    -> p_name varchar(2),
+    -> start_date date,
+    ->  e_id int);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc project;
++------------+------------+------+-----+---------+-------+
+| Field      | Type       | Null | Key | Default | Extra |
++------------+------------+------+-----+---------+-------+
+| p_id       | int        | NO   | PRI | NULL    |       |
+| p_name     | varchar(2) | YES  |     | NULL    |       |
+| start_date | date       | YES  |     | NULL    |       |
+| e_id       | int        | YES  |     | NULL    |       |
++------------+------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> insert into project values(201,"Hospital Management",'2024-09-25',101);
+ERROR 1406 (22001): Data too long for column 'p_name' at row 1
+mysql> create table project(
+    -> p_id int primary key,
+    -> p_name varchar(20),
+    -> p_name varchar(20),
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 4
+mysql> create table project1(
+    -> p_id int primary key,
+    -> p_name varchar(20),
+    -> start_date date,
+    -> e_id int);
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> desc project1;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| p_id       | int         | NO   | PRI | NULL    |       |
+| p_name     | varchar(20) | YES  |     | NULL    |       |
+| start_date | date        | YES  |     | NULL    |       |
+| e_id       | int         | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> insert into project1 values(201,"Hospital System",'2024-09-23',101);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into project1 values(202,"Beauty parlour",'2025-11-23',102);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into project1 values(203,"Banking Portal",'2026-05-12',103);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into project1 values(204,"Payrool System",'2026-08-22',104);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from project1;
++------+-----------------+------------+------+
+| p_id | p_name          | start_date | e_id |
++------+-----------------+------------+------+
+|  201 | Hospital System | 2024-09-23 |  101 |
+|  202 | Beauty parlour  | 2025-11-23 |  102 |
+|  203 | Banking Portal  | 2026-05-12 |  103 |
+|  204 | Payrool System  | 2026-08-22 |  104 |
++------+-----------------+------------+------+
+4 rows in set (0.00 sec)
+
+mysql> create table client(
+    -> client_id int primary key,
+    -> client_name varchar(20),
+    -> country varchar(30),
+    -> p_id int);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc client;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| client_id   | int         | NO   | PRI | NULL    |       |
+| client_name | varchar(20) | YES  |     | NULL    |       |
+| country     | varchar(30) | YES  |     | NULL    |       |
+| p_id        | int         | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> insert into client values(1,"Anurag","india",201);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into client values(2,"Global Soft","USA",202);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into client values(3,"Smart Systems","UK",203);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into client values(4,"Digital world","india",204);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from client;
++-----------+---------------+---------+------+
+| client_id | client_name   | country | p_id |
++-----------+---------------+---------+------+
+|         1 | Anurag        | india   |  201 |
+|         2 | Global Soft   | USA     |  202 |
+|         3 | Smart Systems | UK      |  203 |
+|         4 | Digital world | india   |  204 |
++-----------+---------------+---------+------+
+4 rows in set (0.00 sec)
+
+mysql> select e.e_name,d.name
+    -> from employee,department;
+ERROR 1054 (42S22): Unknown column 'e.e_name' in 'field list'
+mysql> select employee.e_name,department.name
+    -> from employee,department;
++---------+-----------+
+| e_name  | name      |
++---------+-----------+
+| Devi    | HR        |
+| Anitha  | HR        |
+| revanth | HR        |
+| sai     | HR        |
+| karthik | HR        |
+| Devi    | IT        |
+| Anitha  | IT        |
+| revanth | IT        |
+| sai     | IT        |
+| karthik | IT        |
+| Devi    | Finanace  |
+| Anitha  | Finanace  |
+| revanth | Finanace  |
+| sai     | Finanace  |
+| karthik | Finanace  |
+| Devi    | Marketing |
+| Anitha  | Marketing |
+| revanth | Marketing |
+| sai     | Marketing |
+| karthik | Marketing |
+| Devi    | Sales     |
+| Anitha  | Sales     |
+| revanth | Sales     |
+| sai     | Sales     |
+| karthik | Sales     |
++---------+-----------+
+25 rows in set (0.00 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.e_name=department.name;
+Empty set (0.01 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.e_id=department.id;
+Empty set (0.00 sec)
+
+mysql> select employee.e_id,employee.e_name,department.location
+    -> from employee
+    -> inner join department
+    -> on employee.e
+    -> _id=department.location;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '_id=department.location' at line 5
+mysql> select employee.e_id,employee.e_name,department.location
+    -> from employee
+    -> inner join department
+    -> on employee.e_id=department.id;
+Empty set (0.00 sec)
+
+mysql> select employee.e_id,employee.e_name,department.location
+    -> from employee
+    -> inner join department
+    -> on employee.e_id=department.location;
+Empty set (0.00 sec)
+
+mysql> select * from employee;
++------+---------+--------+----------+------------+---------+
+| e_id | e_name  | gender | salary   | hire_date  | dept_id |
++------+---------+--------+----------+------------+---------+
+|  101 | karthik | male   | 23000.00 | 2026-08-23 |       1 |
+|  102 | sai     | male   | 34000.00 | 2026-07-03 |       2 |
+|  103 | revanth | male   | 32000.00 | 2026-09-29 |       3 |
+|  104 | Anitha  | female | 45000.00 | 2025-09-29 |       4 |
+|  105 | Devi    | female | 27000.00 | 2026-06-25 |       5 |
++------+---------+--------+----------+------------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select department.name,employee.e_name
+    -> from department
+    -> inner join employee
+    -> on department.name=employee.e_name;
+Empty set (0.00 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id;
++---------+-----------+
+| e_name  | name      |
++---------+-----------+
+| karthik | HR        |
+| sai     | IT        |
+| revanth | Finanace  |
+| Anitha  | Marketing |
+| Devi    | Sales     |
++---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select employee.e_name,department.name,employee.salary
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id;
++---------+-----------+----------+
+| e_name  | name      | salary   |
++---------+-----------+----------+
+| karthik | HR        | 23000.00 |
+| sai     | IT        | 34000.00 |
+| revanth | Finanace  | 32000.00 |
+| Anitha  | Marketing | 45000.00 |
+| Devi    | Sales     | 27000.00 |
++---------+-----------+----------+
+5 rows in set (0.00 sec)
+
+mysql> select employee.gender,department.name
+    -> from employee
+    -> inner join department
+    -> where gender="female" on employee.dept_id=department.id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'on employee.dept_id=department.id' at line 4
+mysql> select employee.gender,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> where gender="female";
++--------+-----------+
+| gender | name      |
++--------+-----------+
+| female | Marketing |
+| female | Sales     |
++--------+-----------+
+2 rows in set (0.01 sec)
+
+mysql> select employee.gender,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> where name="Finance";
+Empty set (0.00 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> where name="Finance";
+Empty set (0.00 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id;
++---------+-----------+
+| e_name  | name      |
++---------+-----------+
+| karthik | HR        |
+| sai     | IT        |
+| revanth | Finanace  |
+| Anitha  | Marketing |
+| Devi    | Sales     |
++---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> where salary>=55000;
+Empty set (0.01 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> where salary>=5000;
++---------+-----------+
+| e_name  | name      |
++---------+-----------+
+| karthik | HR        |
+| sai     | IT        |
+| revanth | Finanace  |
+| Anitha  | Marketing |
+| Devi    | Sales     |
++---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> where hire_date>2025-06-09;
++---------+-----------+
+| e_name  | name      |
++---------+-----------+
+| karthik | HR        |
+| sai     | IT        |
+| revanth | Finanace  |
+| Anitha  | Marketing |
+| Devi    | Sales     |
++---------+-----------+
+5 rows in set, 1 warning (0.01 sec)
+
+mysql> select employee.e_name,department.name
+    -> ;
+ERROR 1109 (42S02): Unknown table 'employee' in field list
+mysql> select employee.e_name,department.location
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> order by e_name;
++---------+-----------+
+| e_name  | location  |
++---------+-----------+
+| Anitha  | Mumbai    |
+| Devi    | Delhi     |
+| karthik | Hyderabad |
+| revanth | Chennai   |
+| sai     | Bangalore |
++---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select employee.e_name,department.name,department.location
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id;
++---------+-----------+-----------+
+| e_name  | name      | location  |
++---------+-----------+-----------+
+| karthik | HR        | Hyderabad |
+| sai     | IT        | Bangalore |
+| revanth | Finanace  | Chennai   |
+| Anitha  | Marketing | Mumbai    |
+| Devi    | Sales     | Delhi     |
++---------+-----------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> insert into department into values(6,"NULL","Kolkata");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'into values(6,"NULL","Kolkata")' at line 1
+mysql> insert into department into values(6,"","Kolkata");
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'into values(6,"","Kolkata")' at line 1
+mysql> insert into department values(6,"","Kolkata");
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> left join department
+    -> on employee.dept_id=department.id;
++---------+-----------+
+| e_name  | name      |
++---------+-----------+
+| karthik | HR        |
+| sai     | IT        |
+| revanth | Finanace  |
+| Anitha  | Marketing |
+| Devi    | Sales     |
++---------+-----------+
+5 rows in set (0.01 sec)
+
+mysql> insert into employee values(106,"suresh","male",35000,'2025-09-17',6);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select employee.e_name from employee left join department on
+    -> employee.dept_id=department.id
+    -> where name="NULL";
+Empty set (0.00 sec)
+
+mysql> select employee.e_name from employee left join department on
+    -> employee.dept_id=department.id
+    -> where name="NULL";
+Empty set (0.00 sec)
+
+mysql> select employee.e_name from employee left join department on
+    -> employee.dept_id=department.id
+    -> where name="";
++--------+
+| e_name |
++--------+
+| suresh |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> left join department
+    -> on employee.dept_id=department.id
+    -> department.name="NO Department" where name="";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'department.name="NO Department" where name=""' at line 5
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> left join department
+    -> on employee.dept_id=department.id
+    -> where name="";
++--------+------+
+| e_name | name |
++--------+------+
+| suresh |      |
++--------+------+
+1 row in set (0.00 sec)
+
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> left join department
+    -> on employee.dept_id=department.id
+    -> where name="" to name="no";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'to name="no"' at line 5
+mysql> select employee.e_name,department.name
+    -> from employee
+    -> left join department
+    -> on employee.dept_id=department.id
+    -> where name="" ;
++--------+------+
+| e_name | name |
++--------+------+
+| suresh |      |
++--------+------+
+1 row in set (0.00 sec)
+
+mysql> select employee.e_name,dpartment.location
+    -> from employee
+    -> left join department
+    -> on employee.deot_id=department.id;
+ERROR 1054 (42S22): Unknown column 'dpartment.location' in 'field list'
+mysql> select employee.e_name,department.location
+    -> from employee
+    -> left join department
+    -> on employee.deot_id=department.id;
+ERROR 1054 (42S22): Unknown column 'employee.deot_id' in 'on clause'
+mysql> select employee.e_name,department.location
+    -> from employee
+    -> left join department
+    -> on employee.dept_id=department.id;
++---------+-----------+
+| e_name  | location  |
++---------+-----------+
+| karthik | Hyderabad |
+| sai     | Bangalore |
+| revanth | Chennai   |
+| Anitha  | Mumbai    |
+| Devi    | Delhi     |
+| suresh  | Kolkata   |
++---------+-----------+
+6 rows in set (0.00 sec)
+
+mysql> select e_name,count(*),department.name
+    -> from employee
+    -> left join department
+    -> on employee.dept_id=department.id;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'mysql_joins_exam.employee.e_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> select e_name,count(*),department.name
+    -> from employee
+    -> left join department
+    -> on employee.dept_id=department.id
+    -> group by e_name;
+ERROR 1055 (42000): Expression #3 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'mysql_joins_exam.department.name' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+mysql> select department.name
+    -> from department
+    -> right join employee
+    -> on department.id=employee.dept_id;
++-----------+
+| name      |
++-----------+
+| HR        |
+| IT        |
+| Finanace  |
+| Marketing |
+| Sales     |
+|           |
++-----------+
+6 rows in set (0.00 sec)
+
+mysql> select department.name
+    -> from department
+    -> right join employee
+    -> on department.id=employee.dept_id
+    -> where e_name="";
+Empty set (0.00 sec)
+
+mysql> select department.name,employee.e_name
+    -> from department
+    -> right join employee
+    -> on department.id=employee.dept_id;
++-----------+---------+
+| name      | e_name  |
++-----------+---------+
+| HR        | karthik |
+| IT        | sai     |
+| Finanace  | revanth |
+| Marketing | Anitha  |
+| Sales     | Devi    |
+|           | suresh  |
++-----------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select department.name,employee.salary
+    -> from department
+    -> right join employee
+    -> on department.id=employee.dept_id;
++-----------+----------+
+| name      | salary   |
++-----------+----------+
+| HR        | 23000.00 |
+| IT        | 34000.00 |
+| Finanace  | 32000.00 |
+| Marketing | 45000.00 |
+| Sales     | 27000.00 |
+|           | 35000.00 |
++-----------+----------+
+6 rows in set (0.00 sec)
+
+mysql> select department.name,employee.e_name
+    -> from department
+    -> right join employee
+    -> on department.id=employee.dept_id
+    -> order by name;
++-----------+---------+
+| name      | e_name  |
++-----------+---------+
+|           | suresh  |
+| Finanace  | revanth |
+| HR        | karthik |
+| IT        | sai     |
+| Marketing | Anitha  |
+| Sales     | Devi    |
++-----------+---------+
+6 rows in set (0.00 sec)
+
+mysql> select employee.e_name,project.p_name
+    -> from employee
+    -> right join project1
+    -> on employee.e_id=project1.e_id;
+ERROR 1054 (42S22): Unknown column 'project.p_name' in 'field list'
+mysql> select employee.e_name,project1.p_name
+    -> from employee
+    -> right join project1
+    -> on employee.e_id=project1.e_id;
++---------+-----------------+
+| e_name  | p_name          |
++---------+-----------------+
+| karthik | Hospital System |
+| sai     | Beauty parlour  |
+| revanth | Banking Portal  |
+| Anitha  | Payrool System  |
++---------+-----------------+
+4 rows in set (0.00 sec)
+
+mysql> select employee.e_name,department.name,project.p_name
+    -> from employee
+    -> right join department,project1
+    -> on employee.e_id=project1.e_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',project1
+on employee.e_id=project1.e_id' at line 3
+mysql> select employee.e_name,project1.p_name
+    -> ;
+ERROR 1109 (42S02): Unknown table 'employee' in field list
+mysql> select employee.e_name,department.name,project.p_name
+    -> from employee
+    -> multiple join department,project1;
+ERROR 1054 (42S22): Unknown column 'employee.e_name' in 'field list'
+mysql> select employee.e_name,department.name,project1.p_name
+    -> from employee
+    -> multiple join department,project1;
+ERROR 1054 (42S22): Unknown column 'employee.e_name' in 'field list'
+mysql> select employee.e_name,department.name,project1.p_name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> inner join project1
+    -> on employee.e_id=project1.e_id;
++---------+-----------+-----------------+
+| e_name  | name      | p_name          |
++---------+-----------+-----------------+
+| karthik | HR        | Hospital System |
+| sai     | IT        | Beauty parlour  |
+| revanth | Finanace  | Banking Portal  |
+| Anitha  | Marketing | Payrool System  |
++---------+-----------+-----------------+
+4 rows in set (0.01 sec)
+
+mysql> select project1.p_name,client.client_name
+    -> from project1
+    -> inner join client
+    -> on project.p_id=client.p_id;
+ERROR 1054 (42S22): Unknown column 'project.p_id' in 'on clause'
+mysql> select project1.p_name,client.client_name
+    -> from project1
+    -> inner join client
+    -> on project1.p_id=client.p_id;
++-----------------+---------------+
+| p_name          | client_name   |
++-----------------+---------------+
+| Hospital System | Anurag        |
+| Beauty parlour  | Global Soft   |
+| Banking Portal  | Smart Systems |
+| Payrool System  | Digital world |
++-----------------+---------------+
+4 rows in set (0.01 sec)
+
+mysql> select project1.p_name,client.client_name,employee.e_name
+    -> from project1
+    -> inner join client
+    -> on project1.p_id=client.p_id
+    -> inner join employee
+    -> on project1.e_id=employee.e_id;
++-----------------+---------------+---------+
+| p_name          | client_name   | e_name  |
++-----------------+---------------+---------+
+| Hospital System | Anurag        | karthik |
+| Beauty parlour  | Global Soft   | sai     |
+| Banking Portal  | Smart Systems | revanth |
+| Payrool System  | Digital world | Anitha  |
++-----------------+---------------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select employee.e_name,department.name,project1.p_name,client.client_name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> inner join project
+    -> on employee.e_id=project1.e_id
+    -> inner join client
+    -> on project1.p_id=client.p_id;
+ERROR 1054 (42S22): Unknown column 'project1.p_name' in 'field list'
+mysql> select employee.e_name,department.name,project1.p_name,client.client_name
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> inner join project1
+    -> on employee.e_id=project1.e_id
+    -> inner join client
+    -> on project1.p_id=client.p_id;
++---------+-----------+-----------------+---------------+
+| e_name  | name      | p_name          | client_name   |
++---------+-----------+-----------------+---------------+
+| karthik | HR        | Hospital System | Anurag        |
+| sai     | IT        | Beauty parlour  | Global Soft   |
+| revanth | Finanace  | Banking Portal  | Smart Systems |
+| Anitha  | Marketing | Payrool System  | Digital world |
++---------+-----------+-----------------+---------------+
+4 rows in set (0.00 sec)
+
+mysql> select employee.e_name from employee
+    -> inner join project1
+    -> ;
++---------+
+| e_name  |
++---------+
+| karthik |
+| karthik |
+| karthik |
+| karthik |
+| sai     |
+| sai     |
+| sai     |
+| sai     |
+| revanth |
+| revanth |
+| revanth |
+| revanth |
+| Anitha  |
+| Anitha  |
+| Anitha  |
+| Anitha  |
+| Devi    |
+| Devi    |
+| Devi    |
+| Devi    |
+| suresh  |
+| suresh  |
+| suresh  |
+| suresh  |
++---------+
+24 rows in set (0.00 sec)
+
+mysql> insert into project1 values(205,"",'2026-09-23',105);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select employee.e_name from employee
+    -> inner join project1
+    -> on project1.e_id=employee.e_id
+    -> where p_name="";
++--------+
+| e_name |
++--------+
+| Devi   |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select employee.e_name from employee
+    -> inner join project1
+    -> on project1.e_id=employee.e_id
+    -> where p_name="";
++--------+
+| e_name |
++--------+
+| Devi   |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select project1.p_name from project1
+    -> from project1
+    -> inner join employee
+    -> on project1.e_id=employee.e_id
+    -> where p_name="";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from project1
+inner join employee
+on project1.e_id=employee.e_id
+where p_name=""' at line 2
+mysql> select project1.p_name from project1
+    -> from employee
+    -> on project1.e_id=employee.e_id
+    -> where p_name="";
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'from employee
+on project1.e_id=employee.e_id
+where p_name=""' at line 2
+mysql> select project1.p_name from project1
+    -> inner join employee
+    -> on project1.e_id=employee.e_id
+    -> where p_name="";
++--------+
+| p_name |
++--------+
+|        |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select client.client_name from client
+    -> inner join project1
+    -> on client.p_id=project1.p_id
+    -> where p_name="";
+Empty set (0.00 sec)
+
+mysql> select employee.e_name
+    -> count(e_name) from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> order by e_name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'count(e_name) from employee
+inner join department
+on employee.dept_id=department' at line 2
+mysql> select employee.e_name
+    -> count(e_name) from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> order by e_name;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'count(e_name) from employee
+inner join department
+on employee.dept_id=department' at line 2
+mysql> select employee.e_name,count(e_name)
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> order by e_name;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'mysql_joins_exam.employee.e_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> select employee.e_name,count(e_name)
+    -> from employee
+    -> inner join department
+    -> on employee.dept_id=department.id
+    -> group by e_name
+    -> order by e_name;
++---------+---------------+
+| e_name  | count(e_name) |
++---------+---------------+
+| Anitha  |             1 |
+| Devi    |             1 |
+| karthik |             1 |
+| revanth |             1 |
+| sai     |             1 |
+| suresh  |             1 |
++---------+---------------+
+6 rows in set (0.01 sec)
+
+mysql> select
